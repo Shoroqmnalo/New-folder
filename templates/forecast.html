@@ -1,46 +1,15 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <title>توقع الطلب</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
-    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
-    <style>
-        body {
-            background-color: #f8f9fa;
-            font-family: Tahoma, sans-serif;
-        }
-        .navbar {
-            background: linear-gradient(90deg, #3f3d56, #7c5fe9);
-        }
-        .navbar-brand {
-            color: white !important;
-        }
-        h1 {
-            margin-top: 30px;
-            margin-bottom: 20px;
-            text-align: center;
-            color: #333;
-        }
-    </style>
-</head>
-<body>
-
-<nav class="navbar navbar-expand-lg">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="/">شركة مركز السيد لمواد التكييف</a>
-    </div>
-</nav>
-
-<div class="container mt-4">
-    <h1>توقع الطلب لشهر قادم</h1>
-    <div id="forecast-chart"></div>
+{% extends "base.html" %}
+{% block title %}Demand Forecast{% endblock %}
+{% block content %}
+<h2 class="mb-3 text-center">Next Month Demand Forecast</h2>
+<div class="card shadow-sm p-3">
+  <div id="forecast-chart" style="height:420px;"></div>
 </div>
-
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
 <script>
-    var chartData = {{ chart_json | safe }};
-    Plotly.newPlot('forecast-chart', chartData.data, chartData.layout);
+const chartData = {{ chart_json | safe }};
+Plotly.newPlot('forecast-chart', chartData.data, chartData.layout, {displaylogo:false,responsive:true});
 </script>
-
-</body>
-</html>
+{% endblock %}
